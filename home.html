@@ -1,0 +1,12 @@
+{% extends "base.html" %}{% block content %}
+<section class="hero">
+<h1>Your private CBT exam platform.</h1>
+<p>Build exams for your study group, upload your PDFs, manage question banks and track results.</p>
+<a class="btn" href="{{ url_for('login') }}">Sign in</a>
+</section>
+<div class="grid three">
+<div class="card"><h3>📚 Question Bank</h3><p>Create and organize MCQs by subject and topic.</p></div>
+<div class="card"><h3>⏱ Timed CBT</h3><p>Give your friends a real computer-based test experience.</p></div>
+<div class="card"><h3>📊 Results</h3><p>Automatic marking and detailed answer review.</p></div>
+</div>
+{% endblock %}

@@ -1,0 +1,17 @@
+{% extends "base.html" %}{% block content %}
+<div class="result card">
+<h1>{{a.title}}</h1>
+<div class="bigscore">{{pct}}%</div>
+<p><b>{{a.score}} / {{a.total}}</b> correct — {{ "PASS" if pct >= a.pass_mark else "FAIL" }} (pass mark {{a.pass_mark}}%)</p>
+<a class="btn" href="{{url_for('dashboard')}}">Back to dashboard</a>
+</div>
+<h2>Answer Review</h2>
+{% for q in rows %}
+<div class="review card {{'correct' if q.correct else 'wrong'}}">
+<h3>{{loop.index}}. {{q.question}}</h3>
+<p><b>Your answer:</b> {{q.selected or "Not answered"}}</p>
+<p><b>Correct answer:</b> {{q.correct}}</p>
+{% if q.explanation %}<p><b>Explanation:</b> {{q.explanation}}</p>{% endif %}
+</div>
+{% endfor %}
+{% endblock %}

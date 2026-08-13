@@ -1,0 +1,56 @@
+{% extends "base.html" %}{% block content %}
+<div class="pagehead"><div><h1>Admin Control Center</h1><p>Full control of users, PDFs, questions and exams.</p></div></div>
+
+<section class="grid two">
+<div class="card"><h2>Upload PDF</h2>
+<form method="post" action="{{url_for('upload_pdf')}}" enctype="multipart/form-data">
+<input type="file" name="pdf" accept="application/pdf" required><button class="btn">Upload PDF</button>
+</form>
+<h3>PDF Library</h3>
+{% for p in pdfs %}<div class="row"><a href="{{url_for('uploads',name=p.filename)}}" target="_blank">{{p.original_name}}</a><form method="post" action="{{url_for('delete_pdf',pid=p.id)}}"><button class="danger">Delete</button></form></div>{% else %}<p class="muted">No PDFs uploaded.</p>{% endfor %}
+</div>
+
+<div class="card"><h2>Add Student/Admin</h2>
+<form method="post" action="{{url_for('add_user')}}">
+<label>Username<input name="username" required></label><label>Password<input name="password" required></label>
+<label>Role<select name="role"><option value="student">Student</option><option value="admin">Admin</option></select></label>
+<button class="btn">Create account</button>
+</form>
+<h3>Users</h3>
+{% for u in users %}<div class="row"><span>{{u.username}} <small>({{u.role}})</small></span></div>{% endfor %}
+</div>
+</section>
+
+<section class="card"><h2>Create Question</h2>
+<form method="post" action="{{url_for('add_question')}}">
+<div class="grid two"><label>Subject<input name="subject" placeholder="Biochemistry" required></label><label>Topic<input name="topic" placeholder="Glycolysis"></label></div>
+<label>Question<textarea name="question" required></textarea></label>
+<div class="grid two">
+<label>A<input name="a" required></label><label>B<input name="b" required></label>
+<label>C<input name="c" required></label><label>D<input name="d" required></label>
+</div>
+<div class="grid two"><label>Correct<select name="correct"><option>A</option><option>B</option><option>C</option><option>D</option></select></label><label>Explanation<input name="explanation"></label></div>
+<button class="btn">Add question</button>
+</form>
+</section>
+
+<section class="card"><h2>Create Exam</h2>
+<form method="post" action="{{url_for('create_exam')}}">
+<div class="grid two">
+<label>Exam title<input name="title" placeholder="Biochemistry Mock 1" required></label>
+<label>Subject<input name="subject" placeholder="Leave blank for mixed"></label>
+<label>Duration (minutes)<input type="number" name="duration" value="30" min="1"></label>
+<label>Pass mark (%)<input type="number" name="pass_mark" value="50" min="0" max="100"></label>
+<label>Questions<input type="number" name="question_count" value="20" min="1"></label>
+<label class="check"><input type="checkbox" name="shuffle" checked> Randomize question selection</label>
+</div><button class="btn">Create exam</button>
+</form>
+<h3>Existing Exams</h3>
+{% for e in exams %}<div class="row"><span><b>{{e.title}}</b> — {{e.question_count}} questions, {{e.duration}} min</span></div>{% else %}<p class="muted">No exams.</p>{% endfor %}
+</section>
+
+<section class="card"><h2>Question Bank</h2>
+<div class="tablewrap"><table><tr><th>ID</th><th>Subject</th><th>Topic</th><th>Question</th><th></th></tr>
+{% for q in questions %}<tr><td>{{q.id}}</td><td>{{q.subject}}</td><td>{{q.topic}}</td><td>{{q.question}}</td><td><form method="post" action="{{url_for('delete_question',qid=q.id)}}"><button class="danger">Delete</button></form></td></tr>{% else %}<tr><td colspan="5">No questions.</td></tr>{% endfor %}
+</table></div></section>
+{% endblock %}

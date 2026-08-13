@@ -1,0 +1,18 @@
+{% extends "base.html" %}{% block content %}
+<div class="pagehead"><div><h1>Welcome, {{current_user}}</h1><p>Choose an exam below.</p></div>{% if role=="admin" %}<a class="btn" href="{{url_for('admin')}}">Manage platform</a>{% endif %}</div>
+<div class="grid three">
+<div class="stat"><b>{{exams|length}}</b><span>Available exams</span></div>
+<div class="stat"><b>{{stats}}</b><span>Questions</span></div>
+<div class="stat"><b>{{users}}</b><span>Students</span></div>
+</div>
+<h2>Available Exams</h2>
+<div class="grid">
+{% for e in exams %}
+<div class="card"><h3>{{e.title}}</h3><p>{{e.subject or "Mixed subjects"}} • {{e.duration}} minutes • {{e.question_count}} questions • Pass {{e.pass_mark}}%</p><a class="btn" href="{{url_for('take_exam',eid=e.id)}}">Start exam</a></div>
+{% else %}<div class="card">No exams yet.</div>{% endfor %}
+</div>
+<h2>My Attempts</h2>
+<div class="tablewrap"><table><tr><th>Exam</th><th>Score</th><th>Result</th><th></th></tr>
+{% for a in attempts %}<tr><td>{{a.title}}</td><td>{{a.score}}/{{a.total}}</td><td>{{"Submitted" if a.submitted_at else "In progress"}}</td><td><a href="{{url_for('result',aid=a.id)}}">Review</a></td></tr>{% else %}<tr><td colspan="4">No attempts yet.</td></tr>{% endfor %}
+</table></div>
+{% endblock %}
